@@ -1,6 +1,7 @@
 # 1llum1Hearts
  A cozy focus timer with a filling heart animation.
- https://1llum1nant.github.io/1llum1hearts/ <<<<<<<<<<<<<<<<<<<HERE HERE HERE HERE
+
+**[Открыть 1llum1Hearts →](https://1llum1nant.github.io/1llum1hearts/)**
 
 **1llum1Hearts** is a lightweight web application designed to create a warm and focused working environment. Inspired by [LifeAt](https://lifeat.io), this project was born from my desire to have a quiet digital corner where it’s easier to concentrate on tasks. I built this primarily for myself, but I hope it helps others who struggle with focus as well.
 
