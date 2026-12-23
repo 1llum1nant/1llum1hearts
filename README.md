@@ -28,7 +28,7 @@ No installation, build tools, or servers required.
 1. Download the `index.html` file.
 2. Open it in any modern web browser.
 
-*Internet connection is only required to load fonts. The app works offline without them.*
+*The timer, built-in backgrounds, and fonts work offline. YouTube and images loaded by URL require a connection.*
 
 ## 🛠️ Technologies
 
@@ -72,7 +72,7 @@ Special thanks to [LifeAt](https://lifeat.io) for the inspiration.
 1. Скачайте файл `index.html`.
 2. Откройте его в любом браузере.
 
-Интернет нужен только для загрузки шрифтов; без них приложение тоже работает.
+Таймер, встроенные фоны и шрифты работают офлайн. Для YouTube и картинок по ссылке нужен интернет.
 
 ## Технологии
 
