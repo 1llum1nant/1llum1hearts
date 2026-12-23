@@ -530,6 +530,13 @@
             align-items: center
         }
 
+        #mainPanel,
+        #todoHead,
+        #ytHead,
+        #ytResize {
+            touch-action: none;
+        }
+
         #mainPanel.dragging {
             cursor: grabbing
         }
@@ -1309,8 +1316,8 @@
             visibility: hidden;
             transform: translateX(26px) scale(.98);
             transition: opacity .35s ease, transform .35s cubic-bezier(.22, 1, .36, 1), visibility .35s;
-            min-width: 280px;
-            max-width: min(900px, calc(100vw - 40px));
+            min-width: min(280px, 100vw);
+            max-width: min(900px, max(280px, calc(100vw - 40px)), 100vw);
         }
 
         #ytPanel.open {
@@ -2059,7 +2066,7 @@
         }
         function addTask() { tasks.push({ id: Date.now() + '' + Math.floor(Math.random() * 999), text: '', done: false }); saveTasks(); renderTasks(true); }
         $('#todoAdd').addEventListener('click', addTask);
-        function openTodo() { todoPanel.classList.add('open'); $('#btnNotes').classList.add('on'); placeTodoDefault(true); }
+        function openTodo() { todoPanel.classList.add('open'); $('#btnNotes').classList.add('on'); bringFront(todoPanel); }
         function closeTodo() { todoPanel.classList.remove('open'); $('#btnNotes').classList.remove('on'); }
         $('#todoClose').addEventListener('click', closeTodo);
         $('#btnNotes').addEventListener('click', () => todoPanel.classList.contains('open') ? closeTodo() : openTodo());
@@ -2094,86 +2101,116 @@
             ytPlaceholder.classList.add('hidden');
             toast(t('toastYtLoaded'));
         }
-        function openYt() { ytPanel.classList.add('open'); $('#btnYt').classList.add('on'); placeYtDefault(true); }
+        function openYt() { ytPanel.classList.add('open'); $('#btnYt').classList.add('on'); bringFront(ytPanel); }
         function closeYt() { ytPanel.classList.remove('open'); $('#btnYt').classList.remove('on'); }
         $('#btnYt').addEventListener('click', () => ytPanel.classList.contains('open') ? closeYt() : openYt());
         $('#ytClose').addEventListener('click', closeYt);
         $('#ytPlayBtn').addEventListener('click', loadYt);
         ytInput.addEventListener('keydown', e => { if (e.key === 'Enter') loadYt(); });
 
-        /* ресайз youtube панели */
-        (function initYtResize() {
-            const handle = $('#ytResize');
-            let resizing = false, startX, startW;
-            handle.addEventListener('pointerdown', e => {
-                resizing = true; startX = e.clientX; startW = ytPanel.offsetWidth;
-                handle.setPointerCapture(e.pointerId); e.preventDefault();
-            });
-            handle.addEventListener('pointermove', e => {
-                if (!resizing) return;
-                const maxW = Math.min(900, innerWidth - 40);
-                const newW = Math.max(280, Math.min(maxW, startW + (e.clientX - startX)));
-                ytPanel.style.width = newW + 'px';
-            });
-            const stopResize = () => { if (!resizing) return; resizing = false; store.set('ytWidth', ytPanel.offsetWidth); };
-            handle.addEventListener('pointerup', stopResize);
-            handle.addEventListener('pointercancel', stopResize);
-        })();
-
         /* ═══════════ переключение языка ═══════════ */
         $('#btnLang').addEventListener('click', () => { lang = lang === 'ru' ? 'en' : 'ru'; store.set('lang', lang); applyI18n(); });
 
         /* ═══════════ перетаскивание панелей ═══════════ */
-        let zTop = 30;
-        const bringFront = el => el.style.zIndex = ++zTop;
-        function makeDraggable(el, handle, key) {
-            let drag = false, sx = 0, sy = 0, ox = 0, oy = 0;
-            handle.addEventListener('pointerdown', e => {
-                if (e.target.closest('button,input,textarea,a,[contenteditable="true"],#ytResize')) return;
-                drag = true; el.setPointerCapture(e.pointerId);
-                const r = el.getBoundingClientRect(); sx = e.clientX; sy = e.clientY; ox = r.left; oy = r.top;
-                el.classList.add('dragging'); bringFront(el);
-            });
-            handle.addEventListener('pointermove', e => {
-                if (!drag) return; const r = el.getBoundingClientRect();
-                let x = ox + e.clientX - sx, y = oy + e.clientY - sy;
-                x = Math.max(-r.width + 70, Math.min(x, innerWidth - 70)); y = Math.max(4, Math.min(y, innerHeight - 54));
-                el.style.left = x + 'px'; el.style.top = y + 'px';
-            });
-            const stop = () => { if (!drag) return; drag = false; el.classList.remove('dragging'); const r = el.getBoundingClientRect(); store.set(key, { x: r.left, y: r.top }); };
-            handle.addEventListener('pointerup', stop); handle.addEventListener('pointercancel', stop);
-        }
-        function place(el, key, defX, defY, soft) {
-            const saved = store.get(key, null); let x, y;
-            if (saved && !soft) { x = saved.x; y = saved.y; }
-            else if (soft && el.style.left) { return; }
-            else { x = defX(); y = defY(); }
-            const r = el.getBoundingClientRect();
-            x = Math.max(-r.width + 70, Math.min(x, innerWidth - 70)); y = Math.max(4, Math.min(y, innerHeight - 54));
-            el.style.left = x + 'px'; el.style.top = y + 'px';
-        }
         const mainPanel = $('#mainPanel');
+        const panels = [mainPanel, todoPanel, ytPanel];
+
+        function bringFront(panel) {
+            panels.splice(panels.indexOf(panel), 1);
+            panels.push(panel);
+            panels.forEach((item, index) => { item.style.zIndex = 30 + index; });
+        }
+
+        function positionPanel(panel, x, y) {
+            const maxX = Math.max(0, innerWidth - panel.offsetWidth);
+            const maxY = Math.max(0, innerHeight - panel.offsetHeight);
+            panel.style.left = Math.max(0, Math.min(x, maxX)) + 'px';
+            panel.style.top = Math.max(0, Math.min(y, maxY)) + 'px';
+        }
+
+        function trackPointer(handle, start, move, finish) {
+            let pointerId = null;
+
+            function stop() {
+                if (pointerId === null) return;
+                const id = pointerId;
+                pointerId = null;
+                if (handle.hasPointerCapture(id)) handle.releasePointerCapture(id);
+                finish();
+            }
+
+            handle.addEventListener('pointerdown', event => {
+                if (pointerId !== null || !event.isPrimary || event.button !== 0) return;
+                if (event.target.closest('button,input,textarea,a,[contenteditable],#clock,.dot')) return;
+                handle.setPointerCapture(event.pointerId);
+                pointerId = event.pointerId;
+                start(event);
+                event.preventDefault();
+            });
+            handle.addEventListener('pointermove', event => {
+                if (event.pointerId !== pointerId) return;
+                if (event.pointerType === 'mouse' && !(event.buttons & 1)) stop();
+                else move(event);
+            });
+            for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+                handle.addEventListener(type, event => {
+                    if (event.pointerId === pointerId) stop();
+                });
+            }
+            addEventListener('blur', stop);
+        }
+
+        function makeDraggable(panel, handle, key) {
+            let offsetX, offsetY;
+            trackPointer(handle, event => {
+                offsetX = event.clientX - panel.offsetLeft;
+                offsetY = event.clientY - panel.offsetTop;
+                bringFront(panel);
+                panel.classList.add('dragging');
+            }, event => {
+                positionPanel(panel, event.clientX - offsetX, event.clientY - offsetY);
+            }, () => {
+                panel.classList.remove('dragging');
+                store.set(key, { x: panel.offsetLeft, y: panel.offsetTop });
+            });
+        }
+
         makeDraggable(mainPanel, mainPanel, 'pos-main');
         makeDraggable(todoPanel, $('#todoHead'), 'pos-todo');
         makeDraggable(ytPanel, $('#ytHead'), 'pos-yt');
-        function placeAll() {
-            place(mainPanel, 'pos-main', () => Math.max(8, (innerWidth - mainPanel.offsetWidth) / 2), () => Math.max(14, (innerHeight - mainPanel.offsetHeight) / 2 - 8));
-            place(todoPanel, 'pos-todo', () => Math.max(8, innerWidth - todoPanel.offsetWidth - 26), () => Math.max(20, innerHeight * .12), true);
-            const savedYtW = store.get('ytWidth', null);
-            if (savedYtW) { const maxW = Math.min(900, innerWidth - 40); ytPanel.style.width = Math.max(280, Math.min(maxW, savedYtW)) + 'px'; }
-            else { ytPanel.style.width = '380px'; }
-            place(ytPanel, 'pos-yt', () => Math.max(8, innerWidth - ytPanel.offsetWidth - 26), () => Math.max(20, innerHeight * .12), true);
+
+        let resizeStartX, resizeStartWidth;
+        trackPointer($('#ytResize'), event => {
+            resizeStartX = event.clientX;
+            resizeStartWidth = ytPanel.offsetWidth;
+            bringFront(ytPanel);
+        }, event => {
+            ytPanel.style.width = Math.max(0, resizeStartWidth + event.clientX - resizeStartX) + 'px';
+            positionPanel(ytPanel, ytPanel.offsetLeft, ytPanel.offsetTop);
+        }, () => {
+            ytPanel.style.width = ytPanel.offsetWidth + 'px';
+            store.set('ytWidth', ytPanel.offsetWidth);
+            store.set('pos-yt', { x: ytPanel.offsetLeft, y: ytPanel.offsetTop });
+        });
+
+        function place(panel, key, defaultX, defaultY) {
+            const saved = store.get(key, null);
+            const x = Number.isFinite(saved?.x) ? saved.x : defaultX;
+            const y = Number.isFinite(saved?.y) ? saved.y : defaultY;
+            positionPanel(panel, x, y);
         }
-        function placeTodoDefault(onlyIfEmpty) { if (onlyIfEmpty && todoPanel.style.left) return; place(todoPanel, 'pos-todo', () => Math.max(8, innerWidth - todoPanel.offsetWidth - 26), () => Math.max(20, innerHeight * .12)); }
-        function placeYtDefault(onlyIfEmpty) { if (onlyIfEmpty && ytPanel.style.left) return; place(ytPanel, 'pos-yt', () => Math.max(8, innerWidth - ytPanel.offsetWidth - 26), () => Math.max(20, innerHeight * .12)); }
+
+        function placeAll() {
+            const savedYtWidth = store.get('ytWidth', null);
+            ytPanel.style.width = (Number.isFinite(savedYtWidth) ? savedYtWidth : 380) + 'px';
+            place(mainPanel, 'pos-main', (innerWidth - mainPanel.offsetWidth) / 2, (innerHeight - mainPanel.offsetHeight) / 2 - 8);
+            const top = Math.max(20, innerHeight * .12);
+            place(todoPanel, 'pos-todo', innerWidth - todoPanel.offsetWidth - 26, top);
+            place(ytPanel, 'pos-yt', innerWidth - ytPanel.offsetWidth - 26, top);
+        }
+
         addEventListener('resize', () => {
-            [mainPanel, todoPanel, ytPanel].forEach(el => {
-                const r = el.getBoundingClientRect();
-                el.style.left = Math.max(-r.width + 70, Math.min(r.left, innerWidth - 70)) + 'px';
-                el.style.top = Math.max(4, Math.min(r.top, innerHeight - 54)) + 'px';
-            });
-            const maxW = Math.min(900, innerWidth - 40);
-            if (ytPanel.offsetWidth > maxW) ytPanel.style.width = maxW + 'px';
+            panels.forEach(panel => positionPanel(panel, panel.offsetLeft, panel.offsetTop));
             sizeFX();
         });
 
