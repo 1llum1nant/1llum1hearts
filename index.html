@@ -161,11 +161,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         /* ═══════════ база ═══════════ */
         :root {
+            color-scheme: dark;
             --bg: #140c09;
             --panel: rgba(33, 20, 15, .87);
             --panel2: rgba(24, 14, 11, .94);
-            --line: rgba(255, 178, 120, .16);
-            --line2: rgba(255, 178, 120, .34);
+            --line: rgba(var(--accent-rgb, 255, 178, 120), .16);
+            --line2: rgba(var(--accent-rgb, 255, 178, 120), .34);
             --text: #f7e9d9;
             --mut: #c4a284;
             --mut2: #8f7358;
@@ -176,6 +177,113 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             --ink: #2a120b;
             --disp: 'Unbounded', system-ui, sans-serif;
             --body: 'Nunito', system-ui, sans-serif;
+        }
+
+        :root[data-accent="graphite"] {
+            --bg: #111112;
+            --panel: rgba(30, 30, 33, .92);
+            --panel2: rgba(22, 22, 24, .97);
+            --text: #edecef;
+            --mut: #bdbcc1;
+            --mut2: #96959c;
+            --amber: #adadb4;
+            --coral: #878790;
+            --rose: #878790;
+            --gold: #d0cfd5;
+            --ink: #111114;
+            --accent-rgb: 173, 173, 180;
+            --glow-rgb: 135, 135, 144;
+            --light-rgb: 208, 207, 213;
+            --shade-rgb: 22, 22, 24;
+            --deep-rgb: 16, 16, 17;
+            --splash-center: #272729;
+            --splash-edge: #101011;
+            --tab-top: #1e1e21;
+            --accent-backdrop: radial-gradient(ellipse at 42% 26%, #272729, transparent 67%),
+                linear-gradient(155deg, #161618, #101011 82%);
+        }
+
+        :root[data-accent="pink"] {
+            --bg: #120f11;
+            --panel: rgba(33, 25, 30, .92);
+            --panel2: rgba(23, 19, 23, .97);
+            --text: #f0e9ed;
+            --mut: #c5b5bf;
+            --mut2: #a695a0;
+            --amber: #bc92a5;
+            --coral: #936c7e;
+            --rose: #936c7e;
+            --gold: #dfc2cf;
+            --ink: #1c1117;
+            --accent-rgb: 188, 146, 165;
+            --glow-rgb: 147, 108, 126;
+            --light-rgb: 223, 194, 207;
+            --shade-rgb: 23, 19, 23;
+            --deep-rgb: 16, 13, 16;
+            --splash-center: #2a2026;
+            --splash-edge: #100d10;
+            --tab-top: #21191e;
+            --accent-backdrop: radial-gradient(ellipse at 42% 26%, #2a2026, transparent 67%),
+                linear-gradient(155deg, #171317, #100d10 82%);
+        }
+
+        :root[data-accent="blue"] {
+            --bg: #0e1114;
+            --panel: rgba(25, 31, 37, .92);
+            --panel2: rgba(18, 23, 28, .97);
+            --text: #e7edf2;
+            --mut: #b3c0cb;
+            --mut2: #91a0ad;
+            --amber: #90a9bf;
+            --coral: #6f879d;
+            --rose: #6f879d;
+            --gold: #beccda;
+            --ink: #101a23;
+            --accent-rgb: 144, 169, 191;
+            --glow-rgb: 111, 135, 157;
+            --light-rgb: 190, 204, 218;
+            --shade-rgb: 18, 23, 28;
+            --deep-rgb: 12, 16, 19;
+            --splash-center: #202933;
+            --splash-edge: #0c1013;
+            --tab-top: #191f25;
+            --accent-backdrop: radial-gradient(ellipse at 42% 26%, #202933, transparent 67%),
+                linear-gradient(155deg, #12171c, #0c1013 82%);
+        }
+
+        :root[data-accent="violet"] {
+            --bg: #120f16;
+            --panel: rgba(30, 25, 38, .92);
+            --panel2: rgba(23, 18, 28, .97);
+            --text: #eee9f2;
+            --mut: #bfb6cc;
+            --mut2: #a093ae;
+            --amber: #aa97bd;
+            --coral: #827095;
+            --rose: #827095;
+            --gold: #d4c6e1;
+            --ink: #1a1323;
+            --accent-rgb: 170, 151, 189;
+            --glow-rgb: 130, 112, 149;
+            --light-rgb: 212, 198, 225;
+            --shade-rgb: 23, 18, 28;
+            --deep-rgb: 16, 13, 20;
+            --splash-center: #271f32;
+            --splash-edge: #100d14;
+            --tab-top: #1e1926;
+            --accent-backdrop: radial-gradient(ellipse at 42% 26%, #271f32, transparent 67%),
+                linear-gradient(155deg, #17121c, #100d14 82%);
+        }
+
+        :root[data-accent] {
+            --rest-accent: var(--coral);
+            --bubble-color: var(--gold);
+            --control-edge: var(--mut2);
+            --complete-fill: linear-gradient(90deg, var(--gold), var(--amber), var(--coral), var(--gold));
+            --complete-text: var(--gold);
+            --heart-edge: var(--coral);
+            --heart-mid: var(--amber);
+            --heart-low: var(--coral);
         }
 
         * {
@@ -211,7 +319,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         ::selection {
-            background: rgba(255, 150, 90, .35)
+            background: rgba(var(--glow-rgb, 255, 150, 90), .35)
         }
 
         /* ═══════════ фоновые слои ═══════════ */
@@ -238,8 +346,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             z-index: 2;
             pointer-events: none;
             background:
-                radial-gradient(120% 95% at 50% 28%, transparent 42%, rgba(10, 5, 4, .62) 100%),
-                linear-gradient(to top, rgba(12, 6, 5, .55), transparent 34%);
+                radial-gradient(120% 95% at 50% 28%, transparent 42%, rgba(var(--deep-rgb, 10, 5, 4), .62) 100%),
+                linear-gradient(to top, rgba(var(--deep-rgb, 12, 6, 5), .55), transparent 34%);
         }
 
         /* ═══════════ splash ═══════════ */
@@ -252,7 +360,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             gap: 18px;
             align-items: center;
             justify-content: center;
-            background: radial-gradient(90% 80% at 50% 42%, #241310, #120a08 78%);
+            background: radial-gradient(90% 80% at 50% 42%, var(--splash-center, #241310), var(--splash-edge, #120a08) 78%);
             transition: opacity .7s ease, visibility .7s
         }
 
@@ -262,7 +370,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         #splash svg {
-            filter: drop-shadow(0 0 26px rgba(255, 140, 90, .55));
+            filter: drop-shadow(0 0 26px rgba(var(--glow-rgb, 255, 140, 90), .55));
             animation: beat 1.15s ease-in-out infinite
         }
 
@@ -315,7 +423,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             background: linear-gradient(160deg, var(--panel), var(--panel2));
             border: 1px solid var(--line);
             border-radius: 26px;
-            box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 220, 180, .09);
+            box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(var(--light-rgb, 255, 220, 180), .09);
             backdrop-filter: blur(10px);
         }
 
@@ -326,7 +434,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             height: 38px;
             border-radius: 12px;
             border: 1px solid var(--line);
-            background: rgba(255, 180, 110, .05);
+            background: rgba(var(--accent-rgb, 255, 180, 110), .05);
             transition: transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease
         }
 
@@ -341,10 +449,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         .ib:hover {
-            background: rgba(255, 180, 110, .14);
+            background: rgba(var(--accent-rgb, 255, 180, 110), .14);
             border-color: var(--line2);
             transform: translateY(-1px);
-            box-shadow: 0 6px 16px -6px rgba(255, 150, 90, .35)
+            box-shadow: 0 6px 16px -6px rgba(var(--glow-rgb, 255, 150, 90), .35)
         }
 
         .ib:active {
@@ -371,7 +479,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             height: 70px;
             border-radius: 0 16px 16px 0;
             cursor: pointer;
-            background: linear-gradient(160deg, rgba(58, 34, 22, .92), rgba(30, 17, 12, .92));
+            background: linear-gradient(160deg, var(--tab-top, rgba(58, 34, 22, .92)), rgba(var(--shade-rgb, 30, 17, 12), .92));
             border: 1px solid var(--line);
             border-left: none;
             display: grid;
@@ -391,7 +499,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         #railTab:hover {
-            box-shadow: 6px 0 22px -6px rgba(255, 150, 90, .4)
+            box-shadow: 6px 0 22px -6px rgba(var(--glow-rgb, 255, 150, 90), .4)
         }
 
         #railTab.open {
@@ -408,6 +516,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             top: 50%;
             z-index: 45;
             width: 120px;
+            max-height: calc(100dvh - 16px);
+            overflow: auto;
             padding: 13px 12px;
             transform: translate(-140%, -50%);
             transition: transform .5s cubic-bezier(.22, 1, .36, 1);
@@ -416,6 +526,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             align-items: center;
             gap: 10px;
             border-radius: 20px
+        }
+
+        #rail > * {
+            flex-shrink: 0;
         }
 
         #rail.open {
@@ -437,7 +551,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         #railPreview:hover {
             transform: scale(1.04);
-            box-shadow: 0 6px 18px -6px rgba(255, 150, 90, .45)
+            box-shadow: 0 6px 18px -6px rgba(var(--glow-rgb, 255, 150, 90), .45)
         }
 
         #railPreview::after {
@@ -448,7 +562,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             font-size: 9px;
             letter-spacing: .25em;
             text-transform: uppercase;
-            color: rgba(255, 235, 210, .85);
+            color: rgba(var(--light-rgb, 255, 235, 210), .85);
             text-shadow: 0 1px 4px rgba(0, 0, 0, .8)
         }
 
@@ -463,6 +577,71 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             width: 46px;
             height: 46px;
             border-radius: 14px
+        }
+
+        .accentOptions {
+            display: grid;
+            gap: 5px;
+        }
+
+        .accentOption {
+            display: grid;
+            grid-template-columns: 20px minmax(0, 1fr) 12px;
+            align-items: center;
+            gap: 8px;
+            min-height: 38px;
+            padding: 5px 7px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 700;
+            border: 1px solid transparent;
+            border-radius: 10px;
+        }
+
+        .accentOption:hover,
+        .accentOption[aria-pressed="true"] {
+            background: rgba(var(--accent-rgb, 255, 180, 110), .10);
+            border-color: var(--line2);
+        }
+
+        .accentOption:focus-visible,
+        #btnAccents:focus-visible,
+        #resetBG:focus-visible {
+            outline: 2px solid var(--amber);
+            outline-offset: 2px;
+        }
+
+        .accentHeart {
+            width: 19px;
+            height: 18px;
+            fill: var(--heart-preview);
+        }
+
+        .accentOption[aria-pressed="true"]::after {
+            content: "";
+            width: 8px;
+            height: 4px;
+            border: solid var(--gold);
+            border-width: 0 0 2px 2px;
+            transform: translateY(-2px) rotate(-45deg);
+        }
+
+        #popAccents {
+            max-height: calc(100dvh - 16px);
+            overflow: auto;
+        }
+
+        #popAccents.open {
+            transition-property: transform, opacity;
+        }
+
+        #resetBG {
+            justify-content: center;
+            text-align: center;
+        }
+
+        #resetBG[hidden] {
+            display: none;
         }
 
         .langBtn {
@@ -519,7 +698,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             padding: 10px 12px;
             border-radius: 12px;
             border: 1px solid var(--line);
-            background: rgba(255, 180, 110, .05);
+            background: rgba(var(--accent-rgb, 255, 180, 110), .05);
             font-size: 13.5px;
             font-weight: 700;
             color: var(--text);
@@ -537,7 +716,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         .optBtn:hover {
-            background: rgba(255, 180, 110, .14);
+            background: rgba(var(--accent-rgb, 255, 180, 110), .14);
             border-color: var(--line2);
             transform: translateX(3px)
         }
@@ -550,7 +729,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         .urlRow input {
             flex: 1;
             min-width: 0;
-            background: rgba(15, 8, 6, .6);
+            background: rgba(var(--deep-rgb, 15, 8, 6), .6);
             border: 1px solid var(--line);
             border-radius: 10px;
             padding: 9px 11px;
@@ -600,10 +779,36 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         #drop.hot {
             border-color: var(--amber);
-            background: rgba(255, 170, 100, .1);
+            background: rgba(var(--accent-rgb, 255, 170, 100), .1);
             color: var(--gold);
             transform: scale(1.02)
         }
+
+        #musicPanel {
+            width: min(330px, calc(100vw - 20px));
+            padding: 14px;
+            display: none;
+            gap: 10px;
+            z-index: 20;
+        }
+        #musicPanel.open { display: grid; }
+        #musicHead, .musicControls, .musicTimes, .musicVolume {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        #musicHead { cursor: grab; touch-action: none; }
+        #musicHead h3 { flex: 1; text-align: center; color: var(--gold); font-size: 15px; }
+        .musicControls { justify-content: center; }
+        .musicTimes { justify-content: space-between; }
+        .musicTimes, #musicStatus { color: var(--mut); font-size: 12px; }
+        #musicName { overflow-wrap: anywhere; color: var(--gold); }
+        #musicSeek, #musicVolume { width: 100%; accent-color: var(--amber); }
+        #musicList { display: grid; gap: 4px; max-height: 145px; overflow: auto; }
+        .musicRow { display: flex; gap: 5px; }
+        .musicRow > :first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; text-align: left; }
+        .musicRow [aria-current="true"] { border-color: var(--amber); color: var(--gold); }
+        #musicPanel.hot { outline: 2px solid var(--amber); }
 
         #galList {
             display: flex;
@@ -630,7 +835,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         .galItem:hover {
             transform: scale(1.03);
             border-color: var(--line2);
-            box-shadow: 0 8px 20px -8px rgba(255, 150, 90, .45)
+            box-shadow: 0 8px 20px -8px rgba(var(--glow-rgb, 255, 150, 90), .45)
         }
 
         .galItem span {
@@ -645,7 +850,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         .galItem.cur {
             border-color: var(--amber);
-            box-shadow: 0 0 0 1px var(--amber), 0 8px 22px -8px rgba(255, 150, 90, .55)
+            box-shadow: 0 0 0 1px var(--amber), 0 8px 22px -8px rgba(var(--glow-rgb, 255, 150, 90), .55)
         }
 
         .galItem.cur::after {
@@ -692,7 +897,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             align-items: center;
             gap: 9px;
             padding-bottom: 10px;
-            border-bottom: 1px solid rgba(255, 178, 120, .09);
+            border-bottom: 1px solid rgba(var(--accent-rgb, 255, 178, 120), .09);
             margin-bottom: 14px
         }
 
@@ -736,7 +941,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             padding: 6px 15px;
             border-radius: 999px;
             border: 1px solid var(--line);
-            background: rgba(255, 180, 110, .05);
+            background: rgba(var(--accent-rgb, 255, 180, 110), .05);
             font-family: var(--disp);
             font-size: 10px;
             font-weight: 400;
@@ -762,7 +967,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         .mode.break .mdot {
-            background: #8fd0a8
+            background: var(--rest-accent, #8fd0a8)
         }
 
         .mode.run {
@@ -776,7 +981,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         @keyframes dotPulse {
             50% {
-                box-shadow: 0 0 0 5px rgba(255, 180, 110, .18)
+                box-shadow: 0 0 0 5px rgba(var(--accent-rgb, 255, 180, 110), .18)
             }
         }
 
@@ -792,7 +997,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             inset: -34px;
             border-radius: 50%;
             pointer-events: none;
-            background: radial-gradient(closest-side, rgba(255, 140, 90, .4), transparent 72%);
+            background: radial-gradient(closest-side, rgba(var(--glow-rgb, 255, 140, 90), .4), transparent 72%);
             opacity: 0;
             transition: opacity .9s ease
         }
@@ -840,7 +1045,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         .bubble {
-            fill: #ffe8c8;
+            fill: var(--bubble-color, #ffe8c8);
             opacity: 0
         }
 
@@ -878,7 +1083,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         @keyframes flashUp {
             30% {
-                filter: drop-shadow(0 0 34px rgba(255, 160, 95, .95))
+                filter: drop-shadow(0 0 34px rgba(var(--glow-rgb, 255, 160, 95), .95))
             }
         }
 
@@ -892,8 +1097,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             border-radius: 50%;
             display: grid;
             place-items: center;
-            background: rgba(22, 12, 9, .58);
-            border: 1.5px solid rgba(255, 190, 130, .45);
+            background: rgba(var(--shade-rgb, 22, 12, 9), .58);
+            border: 1.5px solid rgba(var(--accent-rgb, 255, 190, 130), .45);
             backdrop-filter: blur(3px);
             transition: transform .2s, background .2s, border-color .2s;
             z-index: 3
@@ -901,7 +1106,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         #playBtn:hover {
             transform: translate(-50%, -50%) scale(1.08);
-            background: rgba(30, 16, 11, .75);
+            background: rgba(var(--shade-rgb, 30, 16, 11), .75);
             border-color: var(--amber)
         }
 
@@ -937,7 +1142,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             position: absolute;
             inset: -7px;
             border-radius: 50%;
-            border: 2px solid rgba(255, 170, 110, 0);
+            border: 2px solid rgba(var(--accent-rgb, 255, 170, 110), 0);
             pointer-events: none
         }
 
@@ -947,12 +1152,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         @keyframes ring {
             0% {
-                border-color: rgba(255, 170, 110, .4);
+                border-color: rgba(var(--accent-rgb, 255, 170, 110), .4);
                 transform: scale(.92)
             }
 
             100% {
-                border-color: rgba(255, 170, 110, 0);
+                border-color: rgba(var(--accent-rgb, 255, 170, 110), 0);
                 transform: scale(1.3)
             }
         }
@@ -972,12 +1177,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             letter-spacing: .05em;
             line-height: 1.1;
             cursor: pointer;
-            text-shadow: 0 0 24px rgba(255, 160, 95, .3);
+            text-shadow: 0 0 24px rgba(var(--glow-rgb, 255, 160, 95), .3);
             transition: text-shadow .3s
         }
 
         .clock:hover {
-            text-shadow: 0 0 34px rgba(255, 170, 100, .55)
+            text-shadow: 0 0 34px rgba(var(--accent-rgb, 255, 170, 100), .55)
         }
 
         .tArrow {
@@ -986,7 +1191,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             flex: none;
             border-radius: 10px;
             border: 1px solid var(--line);
-            background: rgba(255, 180, 110, .05);
+            background: rgba(var(--accent-rgb, 255, 180, 110), .05);
             display: grid;
             place-items: center;
             transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease
@@ -1004,8 +1209,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         .tArrow:hover {
             border-color: var(--line2);
-            background: rgba(255, 180, 110, .14);
-            box-shadow: 0 5px 14px -6px rgba(255, 150, 90, .45)
+            background: rgba(var(--accent-rgb, 255, 180, 110), .14);
+            box-shadow: 0 5px 14px -6px rgba(var(--glow-rgb, 255, 150, 90), .45)
         }
 
         #tPlus:hover {
@@ -1030,7 +1235,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             padding: 7px 15px;
             border-radius: 999px;
             border: 1px solid var(--line);
-            background: rgba(255, 180, 110, .06);
+            background: rgba(var(--accent-rgb, 255, 180, 110), .06);
             font-size: 13px;
             font-weight: 800;
             color: var(--mut);
@@ -1047,7 +1252,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             background: linear-gradient(135deg, var(--amber), var(--coral));
             color: var(--ink);
             border-color: transparent;
-            box-shadow: 0 6px 18px -6px rgba(255, 140, 90, .6)
+            box-shadow: 0 6px 18px -6px rgba(var(--glow-rgb, 255, 140, 90), .6)
         }
 
         .brkRow {
@@ -1081,7 +1286,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         .step:hover {
             border-color: var(--line2);
             color: var(--gold);
-            background: rgba(255, 180, 110, .1)
+            background: rgba(var(--accent-rgb, 255, 180, 110), .1)
         }
 
         .step:active {
@@ -1106,7 +1311,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             width: 100%;
             margin-top: 15px;
             padding-top: 14px;
-            border-top: 1px solid rgba(255, 178, 120, .09)
+            border-top: 1px solid rgba(var(--accent-rgb, 255, 178, 120), .09)
         }
 
         .sBtn {
@@ -1127,7 +1332,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         .sBtn:hover {
             border-color: var(--line2);
             color: var(--gold);
-            background: rgba(255, 180, 110, .1);
+            background: rgba(var(--accent-rgb, 255, 180, 110), .1);
             transform: scale(1.1)
         }
 
@@ -1148,7 +1353,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             width: 13px;
             height: 13px;
             border-radius: 50%;
-            border: 1.6px solid #a5764e;
+            border: 1.6px solid var(--control-edge, #a5764e);
             transition: .3s;
             animation: dotIn .45s cubic-bezier(.34, 1.56, .64, 1);
             cursor: pointer
@@ -1162,7 +1367,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         .dot.done {
             border-color: transparent;
             background: radial-gradient(circle at 32% 30%, var(--gold), var(--coral));
-            box-shadow: 0 0 10px rgba(255, 150, 90, .6)
+            box-shadow: 0 0 10px rgba(var(--glow-rgb, 255, 150, 90), .6)
         }
 
         @keyframes dotIn {
@@ -1197,7 +1402,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             gap: 8px;
             padding: 2px 2px 12px;
             cursor: grab;
-            border-bottom: 1px solid rgba(255, 178, 120, .09)
+            border-bottom: 1px solid rgba(var(--accent-rgb, 255, 178, 120), .09)
         }
 
         #todoHead:active {
@@ -1238,7 +1443,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         #todoAdd:hover {
             transform: translateY(-1px) rotate(90deg);
-            box-shadow: 0 6px 16px -5px rgba(255, 140, 90, .6)
+            box-shadow: 0 6px 16px -5px rgba(var(--glow-rgb, 255, 140, 90), .6)
         }
 
         #todoList {
@@ -1267,14 +1472,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             gap: 10px;
             padding: 10px 11px;
             border-radius: 14px;
-            background: rgba(255, 190, 130, .05);
-            border: 1px solid rgba(255, 190, 130, .09);
+            background: rgba(var(--accent-rgb, 255, 190, 130), .05);
+            border: 1px solid rgba(var(--accent-rgb, 255, 190, 130), .09);
             animation: taskIn .4s cubic-bezier(.22, 1, .36, 1);
             transition: background .2s, opacity .3s
         }
 
         .task:hover {
-            background: rgba(255, 190, 130, .09)
+            background: rgba(var(--accent-rgb, 255, 190, 130), .09)
         }
 
         @keyframes taskIn {
@@ -1290,7 +1495,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             flex: none;
             margin-top: 1px;
             border-radius: 8px;
-            border: 2px solid #a5764e;
+            border: 2px solid var(--control-edge, #a5764e);
             display: grid;
             place-items: center;
             transition: .25s
@@ -1299,7 +1504,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         .check svg {
             width: 13px;
             height: 13px;
-            stroke: #2a120b;
+            stroke: var(--ink);
             stroke-width: 3.2;
             fill: none;
             stroke-linecap: round;
@@ -1317,7 +1522,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         .task.done .check {
             border-color: transparent;
             background: linear-gradient(135deg, var(--gold), var(--coral));
-            box-shadow: 0 0 10px rgba(255, 150, 90, .5)
+            box-shadow: 0 0 10px rgba(var(--glow-rgb, 255, 150, 90), .5)
         }
 
         .task.done .check svg {
@@ -1341,12 +1546,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         .ttext:focus {
-            background: rgba(255, 190, 130, .07)
+            background: rgba(var(--accent-rgb, 255, 190, 130), .07)
         }
 
         .ttext:empty::before {
             content: attr(data-ph);
-            color: rgba(247, 233, 217, .32);
+            color: rgba(var(--light-rgb, 247, 233, 217), .32);
             font-style: italic;
             font-weight: 400
         }
@@ -1382,7 +1587,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         .tdel:hover {
-            background: rgba(255, 110, 90, .16)
+            background: rgba(var(--glow-rgb, 255, 110, 90), .16)
         }
 
         .tdel:hover svg {
@@ -1391,7 +1596,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         #todoFoot {
             padding-top: 12px;
-            border-top: 1px solid rgba(255, 178, 120, .09)
+            border-top: 1px solid rgba(var(--accent-rgb, 255, 178, 120), .09)
         }
 
         .prow {
@@ -1404,7 +1609,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             flex: 1;
             height: 8px;
             border-radius: 99px;
-            background: rgba(255, 190, 130, .13);
+            background: rgba(var(--accent-rgb, 255, 190, 130), .13);
             overflow: hidden
         }
 
@@ -1434,15 +1639,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         #todoFoot.full .barFill {
-            background: linear-gradient(90deg, #ffd76e, #ff9d6b, #ff6f8a, #c98bff, #7ec8ff, #ffd76e);
+            background: var(--complete-fill, linear-gradient(90deg, #ffd76e, #ff9d6b, #ff6f8a, #c98bff, #7ec8ff, #ffd76e));
             background-size: 300% 100%;
             animation: flow 3.2s linear infinite;
-            box-shadow: 0 0 12px rgba(255, 150, 120, .6)
+            box-shadow: 0 0 12px rgba(var(--glow-rgb, 255, 150, 120), .6)
         }
 
         #todoFoot.full .pct {
-            color: #ffd76e;
-            text-shadow: 0 0 12px rgba(255, 200, 110, .7)
+            color: var(--complete-text, #ffd76e);
+            text-shadow: 0 0 12px rgba(var(--glow-rgb, 255, 200, 110), .7)
         }
 
         @keyframes flow {
@@ -1477,7 +1682,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             gap: 8px;
             padding: 2px 2px 12px;
             cursor: grab;
-            border-bottom: 1px solid rgba(255, 178, 120, .09)
+            border-bottom: 1px solid rgba(var(--accent-rgb, 255, 178, 120), .09)
         }
 
         #ytHead:active {
@@ -1502,7 +1707,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             border-radius: 14px;
             overflow: hidden;
             background: rgba(0, 0, 0, .35);
-            border: 1px solid rgba(255, 178, 120, .09);
+            border: 1px solid rgba(var(--accent-rgb, 255, 178, 120), .09);
             margin-bottom: 12px
         }
 
@@ -1541,7 +1746,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         #ytInput {
             flex: 1;
             min-width: 0;
-            background: rgba(15, 8, 6, .6);
+            background: rgba(var(--deep-rgb, 15, 8, 6), .6);
             border: 1px solid var(--line);
             border-radius: 10px;
             padding: 9px 11px;
@@ -1612,7 +1817,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             transform: translate(-50%, 16px);
             padding: 10px 20px;
             border-radius: 999px;
-            background: rgba(38, 22, 15, .94);
+            background: rgba(var(--shade-rgb, 38, 22, 15), .94);
             border: 1px solid var(--line2);
             color: var(--gold);
             font-size: 13px;
@@ -1642,12 +1847,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
 
         ::-webkit-scrollbar-thumb {
-            background: rgba(255, 170, 110, .22);
+            background: rgba(var(--accent-rgb, 255, 170, 110), .22);
             border-radius: 99px
         }
 
         ::-webkit-scrollbar-thumb:hover {
-            background: rgba(255, 170, 110, .42)
+            background: rgba(var(--accent-rgb, 255, 170, 110), .42)
         }
 
         @media (max-width:520px) {
@@ -1693,19 +1898,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <svg width="86" height="79" viewBox="0 0 120 110">
             <path
                 d="M60 102 C26 76 8 55 8 33 C8 16 21 6 35 6 C46 6 56 12 60 22 C64 12 74 6 85 6 C99 6 112 16 112 33 C112 55 94 76 60 102 Z"
-                fill="#ff9d6b" />
+                fill="var(--heart-mid, #ff9d6b)" />
         </svg>
         <div class="sName">1llum<b>1</b>Hearts</div>
         <div class="sTag" data-i18n="splashTag">уютный таймер</div>
     </div>
 
     <!-- левая рельса -->
-    <div id="railTab" title="меню" data-i18n-title="railTabTitle">
+    <button id="railTab" type="button" aria-controls="rail" aria-expanded="false" title="меню" data-i18n-title="railTabTitle">
         <svg viewBox="0 0 24 24">
             <path d="M9 5l7 7-7 7" />
         </svg>
-    </div>
-    <nav id="rail" class="panel">
+    </button>
+    <nav id="rail" class="panel" inert>
         <div id="railPreview" title="текущий фон — нажмите, чтобы сменить" data-i18n-title="railPreviewTitle"
             data-lbl="фон"></div>
         <span class="railLbl" data-i18n="railMenu">меню</span>
@@ -1735,6 +1940,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
                 <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="var(--amber)" stroke="none" />
             </svg>
+        </button>
+        <button class="ib railIco" id="btnAccents" type="button" aria-label="Выбрать цвет" aria-controls="popAccents" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3a9 9 0 1 0 0 18h1.1a1.8 1.8 0 0 0 1.3-3.1 1.8 1.8 0 0 1 1.3-3.1h1.6A3.7 3.7 0 0 0 21 11a9 9 0 0 0-9-8Z" />
+                <circle cx="7.5" cy="11.5" r=".7" /><circle cx="10" cy="7.8" r=".7" />
+                <circle cx="14.4" cy="7.9" r=".7" /><circle cx="17.3" cy="11" r=".7" />
+            </svg>
+        </button>
+        <button class="ib railIco" id="btnMusic" type="button" aria-controls="musicPanel" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/></svg>
+        </button>
+        <button class="ib railIco" id="btnParticles" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 16v5m-2.5-2.5h5"/></svg>
         </button>
         <button class="ib railIco langBtn" id="btnLang" title="переключить язык" data-i18n-title="langTitle">ru</button>
     </nav>
@@ -1770,7 +1988,38 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div id="popGal" class="pop panel">
         <h4 data-i18n="galTitle">встроенные фоны</h4>
         <div id="galList"></div>
+        <button id="resetBG" type="button" class="optBtn" data-i18n="resetBg" hidden>Фон темы</button>
     </div>
+
+    <section id="popAccents" class="pop panel" aria-label="Выбрать цвет" inert>
+        <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+            <symbol id="accentHeartShape" viewBox="0 0 120 110">
+                <path d="M60 102 C26 76 8 55 8 33 C8 16 21 6 35 6 C46 6 56 12 60 22 C64 12 74 6 85 6 C99 6 112 16 112 33 C112 55 94 76 60 102 Z" />
+            </symbol>
+        </svg>
+        <div class="accentOptions">
+            <button type="button" class="accentOption" data-accent-option="warm" aria-pressed="true" style="--heart-preview: #ffb46b">
+                <svg class="accentHeart" aria-hidden="true"><use href="#accentHeartShape" /></svg>
+                <span data-i18n="accentWarm">Тёплая</span>
+            </button>
+            <button type="button" class="accentOption" data-accent-option="graphite" aria-pressed="false" style="--heart-preview: #adadb4">
+                <svg class="accentHeart" aria-hidden="true"><use href="#accentHeartShape" /></svg>
+                <span data-i18n="accentGraphite">Графитовая</span>
+            </button>
+            <button type="button" class="accentOption" data-accent-option="pink" aria-pressed="false" style="--heart-preview: #bc92a5">
+                <svg class="accentHeart" aria-hidden="true"><use href="#accentHeartShape" /></svg>
+                <span data-i18n="accentPink">Розовая</span>
+            </button>
+            <button type="button" class="accentOption" data-accent-option="blue" aria-pressed="false" style="--heart-preview: #90a9bf">
+                <svg class="accentHeart" aria-hidden="true"><use href="#accentHeartShape" /></svg>
+                <span data-i18n="accentBlue">Синяя</span>
+            </button>
+            <button type="button" class="accentOption" data-accent-option="violet" aria-pressed="false" style="--heart-preview: #aa97bd">
+                <svg class="accentHeart" aria-hidden="true"><use href="#accentHeartShape" /></svg>
+                <span data-i18n="accentViolet">Фиолетовая</span>
+            </button>
+        </div>
+    </section>
 
     <!-- главная панель -->
     <section id="mainPanel" class="panel">
@@ -1778,7 +2027,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <svg viewBox="0 0 120 110">
                 <path
                     d="M60 102 C26 76 8 55 8 33 C8 16 21 6 35 6 C46 6 56 12 60 22 C64 12 74 6 85 6 C99 6 112 16 112 33 C112 55 94 76 60 102 Z"
-                    fill="#ffb46b" />
+                    fill="var(--amber)" />
             </svg>
             <span class="bname">1llum<b>1</b>Hearts</span>
             <span class="grip"><i></i><i></i><i></i></span>
@@ -1791,13 +2040,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <svg id="heartSvg" viewBox="0 0 120 110" width="200" height="183">
                 <defs>
                     <linearGradient id="hStroke" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0" stop-color="#ffd9a0" />
-                        <stop offset="1" stop-color="#ff7e6a" />
+                        <stop offset="0" stop-color="var(--gold)" />
+                        <stop offset="1" stop-color="var(--heart-edge, #ff7e6a)" />
                     </linearGradient>
                     <linearGradient id="hFill" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0" stop-color="#ffd9a0" />
-                        <stop offset=".45" stop-color="#ff9d6b" />
-                        <stop offset="1" stop-color="#ff5f6d" />
+                        <stop offset="0" stop-color="var(--gold)" />
+                        <stop offset=".45" stop-color="var(--heart-mid, #ff9d6b)" />
+                        <stop offset="1" stop-color="var(--heart-low, #ff5f6d)" />
                     </linearGradient>
                     <clipPath id="hClip">
                         <path
@@ -1806,10 +2055,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 </defs>
                 <path
                     d="M60 102 C26 76 8 55 8 33 C8 16 21 6 35 6 C46 6 56 12 60 22 C64 12 74 6 85 6 C99 6 112 16 112 33 C112 55 94 76 60 102 Z"
-                    fill="rgba(255,160,100,.06)" />
+                    fill="rgba(var(--accent-rgb, 255, 160, 100), .06)" />
                 <g clip-path="url(#hClip)">
                     <g id="liquid" transform="translate(0,102)">
-                        <path class="wave w2" fill="rgba(255,220,170,.55)"
+                        <path class="wave w2" fill="rgba(var(--light-rgb, 255, 220, 170), .55)"
                             d="M-240 0 q15 9 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 V170 H-240 Z" />
                         <path class="wave w1" fill="url(#hFill)"
                             d="M-240 0 q15 -9 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 V170 H-240 Z" />
@@ -1821,7 +2070,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <path
                     d="M60 102 C26 76 8 55 8 33 C8 16 21 6 35 6 C46 6 56 12 60 22 C64 12 74 6 85 6 C99 6 112 16 112 33 C112 55 94 76 60 102 Z"
                     fill="none" stroke="url(#hStroke)" stroke-width="2.6" stroke-linejoin="round" />
-                <path d="M27 21 C21 25 16.5 30.5 16 37" stroke="rgba(255,232,205,.5)" stroke-width="3" fill="none"
+                <path d="M27 21 C21 25 16.5 30.5 16 37" stroke="rgba(var(--light-rgb, 255, 232, 205), .5)" stroke-width="3" fill="none"
                     stroke-linecap="round" />
             </svg>
             <button id="playBtn" title="старт / пауза" data-i18n-title="playBtnTitle">
@@ -1921,6 +2170,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div>
     </aside>
 
+    <aside id="musicPanel" class="panel" aria-labelledby="musicTitle">
+        <header id="musicHead">
+            <button type="button" id="musicClose" class="ib xs" aria-label="Закрыть">×</button>
+            <h3 id="musicTitle" data-i18n="musicTitle">Плейлист</h3>
+        </header>
+        <strong id="musicName"></strong>
+        <input id="musicSeek" type="range" min="0" max="0" value="0" step="0.1" disabled>
+        <div class="musicTimes"><span id="musicTime">0:00</span><span id="musicDuration">0:00</span></div>
+        <div class="musicControls">
+            <button type="button" id="musicPrev" class="ib">⏮</button>
+            <button type="button" id="musicPlay" class="ib">▶</button>
+            <button type="button" id="musicNext" class="ib">⏭</button>
+        </div>
+        <label class="musicVolume"><span data-i18n="musicVolume">Громкость</span><input id="musicVolume" type="range" min="0" max="1" step=".01"></label>
+        <div id="musicList"></div>
+        <button id="musicAdd" type="button" class="optBtn" data-i18n="musicAdd">Добавить аудиофайлы</button>
+        <div id="musicStatus" role="status"></div>
+        <input id="musicFiles" type="file" accept="audio/*,.mp3,.ogg,.m4a,.wav" multiple hidden>
+        <audio id="musicAudio" preload="none"></audio>
+    </aside>
     <div id="toast"></div>
     <input type="file" id="filePC" accept="image/*" hidden>
     <input type="file" id="fileGalIn" accept="image/*" hidden>
@@ -1940,12 +2209,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         let lang = store.get('lang', 'ru');
         const I18N = {
             ru: {
+                particles: "Частицы", musicTitle: "Плейлист", musicClose: "Закрыть", musicSeek: "Перемотка", musicPrev: "Предыдущий трек", musicNext: "Следующий трек", musicPlay: "Играть", musicPause: "Пауза", musicVolume: "Громкость", musicAdd: "Добавить аудиофайлы", musicEmpty: "Выбери или перетащи аудиофайлы", musicRemove: "Удалить из списка", musicError: "Файл не удалось воспроизвести", musicTemporary: "Файл доступен до закрытия страницы: браузер не смог его сохранить",
                 splashTag: 'уютный таймер', railBg: 'фон', railMenu: 'меню',
                 fileTitle: 'свой фон', optPC: 'выбрать из файла на компьютере', optGal: 'выбрать из галереи',
                 urlPh: 'вставьте ссылку на картинку…', urlOk: 'ок',
                 drop: 'перетащите картинку сюда —\nиз браузера или с компьютера',
-                galTitle: 'встроенные фоны',
-                presetNames: { dusk: 'Тёплый вечер', candle: 'Свет свечей', stars: 'Звёздная ночь', dawn: 'Рассвет', caramel: 'Карамель', window: 'Окно', cherry: 'Вишнёвая ночь', forest: 'Тихий лес' },
+                galTitle: 'встроенные фоны', resetBg: 'Фон темы',
+                accentPicker: 'Выбрать цвет', accentWarm: 'Тёплая', accentGraphite: 'Графитовая',
+                accentPink: 'Розовая', accentBlue: 'Синяя', accentViolet: 'Фиолетовая',
+                presetNames: { dusk: 'Тёплый вечер', candle: 'Свет свечей', stars: 'Звёздная ночь', dawn: 'Рассвет', caramel: 'Карамель', window: 'Окно', cherry: 'Вишнёвая ночь', forest: 'Тихий лес', pinkBeach: 'Розовый берег', photoForest: 'Лес', aurora: 'Северное сияние', snowyMountains: 'Снежные горы' },
                 modeFocus: 'фокус', modeBreak: 'перерыв',
                 chip60: '1 час', chip30: '30 мин', chip15: '15 мин', brkLabel: 'перерыв',
                 tMinusTitle: 'убавить 1 минуту', tPlusTitle: 'добавить 1 минуту',
@@ -1972,12 +2244,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 toastYtLoaded: 'видео загружено', toastYtFail: 'не похоже на ссылку YouTube'
             },
             en: {
+                particles: "Particles", musicTitle: "Playlist", musicClose: "Close", musicSeek: "Seek", musicPrev: "Previous track", musicNext: "Next track", musicPlay: "Play", musicPause: "Pause", musicVolume: "Volume", musicAdd: "Add audio files", musicEmpty: "Choose or drop audio files", musicRemove: "Remove from playlist", musicError: "Could not play this file", musicTemporary: "This file is available until the page closes: the browser could not save it",
                 splashTag: 'cozy timer', railBg: 'bg', railMenu: 'menu',
                 fileTitle: 'custom bg', optPC: 'choose from your computer', optGal: 'choose from gallery',
                 urlPh: 'paste image link…', urlOk: 'ok',
                 drop: 'drag & drop an image here —\nfrom browser or computer',
-                galTitle: 'built-in backgrounds',
-                presetNames: { dusk: 'Warm dusk', candle: 'Candlelight', stars: 'Starry night', dawn: 'Dawn', caramel: 'Caramel', window: 'Window', cherry: 'Cherry night', forest: 'Quiet forest' },
+                galTitle: 'built-in backgrounds', resetBg: 'Theme background',
+                accentPicker: 'Choose a color', accentWarm: 'Warm', accentGraphite: 'Graphite',
+                accentPink: 'Pink', accentBlue: 'Blue', accentViolet: 'Violet',
+                presetNames: { dusk: 'Warm dusk', candle: 'Candlelight', stars: 'Starry night', dawn: 'Dawn', caramel: 'Caramel', window: 'Window', cherry: 'Cherry night', forest: 'Quiet forest', pinkBeach: 'Pink shore', photoForest: 'Forest', aurora: 'Northern lights', snowyMountains: 'Snowy mountains' },
                 modeFocus: 'focus', modeBreak: 'break',
                 chip60: '1 hour', chip30: '30 min', chip15: '15 min', brkLabel: 'break',
                 tMinusTitle: 'subtract 1 minute', tPlusTitle: 'add 1 minute',
@@ -2012,7 +2287,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             $$('[data-i18n-title]').forEach(el => { el.title = t(el.getAttribute('data-i18n-title')); });
             $('#railPreview').setAttribute('data-lbl', t('railBg'));
             $('#btnLang').textContent = t('btnLangLabel');
-            renderPresetsLabels(); renderProgress(); renderTasks(); syncUI();
+            $('#btnAccents').setAttribute('aria-label', t('accentPicker'));
+            $('#popAccents').setAttribute('aria-label', t('accentPicker'));
+            syncParticles(); renderMusic(); renderPresetsLabels(); renderProgress(); renderTasks(); syncUI();
             document.title = T.running ? t('docTitleRun', fmt(T.left)) : t('docTitle');
         }
 
@@ -2044,31 +2321,107 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             { id: 'forest', img: wrapSVG(`<defs><linearGradient id='a' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#13201a'/><stop offset='1' stop-color='#0b120d'/></linearGradient>${glow('f', '#ffd98f', .4)}</defs><rect width='1600' height='900' fill='url(#a)'/><circle cx='500' cy='460' r='380' fill='url(#f)' opacity='.5'/>${sparkles(30, .9, 2.4, '#ffd98f', 760)}`) }
         ];
 
-        /* переключение фона */
-        const layers = [$('#bgA'), $('#bgB')]; let front = 0;
-        let curBG = store.get('bg', { type: 'preset', id: 'dusk' });
-        function applyBG(src) {
-            const back = layers[1 - front];
-            back.style.backgroundImage = `url("${src}")`; back.style.opacity = '1';
-            layers[front].style.opacity = '0'; front = 1 - front;
-            $('#railPreview').style.backgroundImage = `url("${src}")`;
+        PRESETS.push(
+            { id: 'pinkBeach', img: 'backgrounds/beachpinksea.jpg' },
+            { id: 'photoForest', img: 'backgrounds/forest.jpg' },
+            { id: 'aurora', img: 'backgrounds/polarsiyanie.jpg' },
+            { id: 'snowyMountains', img: 'backgrounds/snowmountain.jpg' }
+        );
+
+        /* Акцент и фон сохраняются независимо. */
+        const layers = [$('#bgA'), $('#bgB')];
+        const accentOptions = $$('.accentOption');
+        const pageRoot = document.documentElement;
+        const themeMeta = $('meta[name="theme-color"]');
+        let front = 0;
+        let curBG = store.get('bg', null);
+        let accent;
+        let particleAccent, particleGlow;
+
+        function applyAccent(name) {
+            accent = accentOptions.some(option => option.dataset.accentOption === name) ? name : 'warm';
+            if (accent === 'warm') delete pageRoot.dataset.accent;
+            else pageRoot.dataset.accent = accent;
+            const palette = getComputedStyle(pageRoot);
+            themeMeta.content = palette.getPropertyValue('--bg').trim();
+            particleAccent = palette.getPropertyValue('--accent-rgb').trim() || '255,190,130';
+            particleGlow = palette.getPropertyValue('--glow-rgb').trim() || '255,140,150';
+            accentOptions.forEach(option => option.setAttribute('aria-pressed', option.dataset.accentOption === accent));
+            if (!curBG) renderBackground();
         }
-        function resolveBG(bg) { return bg.type === 'preset' ? (PRESETS.find(p => p.id === bg.id) || PRESETS[0]).img : bg.src; }
-        function setBG(bg, persist = true) {
-            curBG = bg; applyBG(resolveBG(bg));
-            if (persist && !store.set('bg', bg) && bg.type === 'custom') toast(t('toastBgTemp'));
+
+        function renderBackground() {
+            const bg = curBG ?? (accent === 'warm' ? { type: 'preset', id: 'dusk' } : null);
+            let image = 'var(--accent-backdrop)';
+            if (bg) {
+                const src = bg.type === 'preset' ? (PRESETS.find(p => p.id === bg.id) || PRESETS[0]).img : bg.src;
+                image = `url("${src}")`;
+            }
+            if (image === layers[front].style.backgroundImage) return;
+            const back = layers[1 - front];
+            back.style.backgroundImage = image;
+            back.style.opacity = '1';
+            layers[front].style.opacity = '0';
+            front = 1 - front;
+            $('#railPreview').style.backgroundImage = image;
+        }
+
+        function setBG(bg) {
+            curBG = bg;
+            renderBackground();
+            if (!store.set('bg', bg) && bg?.type === 'custom') toast(t('toastBgTemp'));
             markGallery();
         }
 
-        /* ═══════════ рельса / поповеры ═══════════ */
+        /* боковое меню и панели настроек */
         const rail = $('#rail'), railTab = $('#railTab');
-        railTab.addEventListener('click', () => { const open = rail.classList.toggle('open'); railTab.classList.toggle('open', open); if (!open) closePops(); });
-        function closePops() { $('#popFile').classList.remove('open'); $('#popGal').classList.remove('open'); }
-        function openPop(el) { const was = el.classList.contains('open'); closePops(); if (!was) { el.classList.add('open'); if (!rail.classList.contains('open')) { rail.classList.add('open'); railTab.classList.add('open'); } } }
+        const accentButton = $('#btnAccents'), accentPanel = $('#popAccents');
+        const popovers = [$('#popFile'), $('#popGal'), accentPanel];
+
+        function setRail(open) {
+            rail.classList.toggle('open', open);
+            railTab.classList.toggle('open', open);
+            railTab.setAttribute('aria-expanded', open);
+            rail.inert = !open;
+            if (!open) closePops();
+        }
+
+        function closePops() {
+            popovers.forEach(popover => popover.classList.remove('open'));
+            accentPanel.inert = true;
+            accentButton.setAttribute('aria-expanded', 'false');
+        }
+
+        function openPop(panel) {
+            const wasOpen = panel.classList.contains('open');
+            closePops();
+            if (wasOpen) return;
+            setRail(true);
+            panel.classList.add('open');
+            if (panel === accentPanel) {
+                accentPanel.inert = false;
+                accentButton.setAttribute('aria-expanded', 'true');
+                accentOptions.find(option => option.dataset.accentOption === accent).focus();
+            }
+        }
+
+        railTab.addEventListener('click', () => setRail(!rail.classList.contains('open')));
+        accentButton.addEventListener('click', () => openPop(accentPanel));
+        accentOptions.forEach(option => option.addEventListener('click', () => {
+            applyAccent(option.dataset.accentOption);
+            store.set('accent', accent);
+            markGallery();
+        }));
         $('#btnFile').addEventListener('click', () => openPop($('#popFile')));
         $('#btnGal').addEventListener('click', () => openPop($('#popGal')));
         $('#railPreview').addEventListener('click', () => openPop($('#popGal')));
-        document.addEventListener('pointerdown', e => { if (!e.target.closest('#rail,#railTab,#popFile,#popGal')) closePops(); });
+        $('#resetBG').addEventListener('click', () => setBG(null));
+        document.addEventListener('pointerdown', e => { if (!e.target.closest('#rail,#railTab,.pop')) closePops(); });
+        document.addEventListener('keydown', e => {
+            if (e.key !== 'Escape' || !accentPanel.classList.contains('open')) return;
+            closePops();
+            accentButton.focus();
+        });
 
         /* галерея */
         const galList = $('#galList');
@@ -2082,7 +2435,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 galList.appendChild(d);
             }); markGallery();
         }
-        function markGallery() { $$('.galItem').forEach(el => el.classList.toggle('cur', curBG.type === 'preset' && el.dataset.id === curBG.id)); }
+        function markGallery() {
+            const selectedPreset = curBG?.type === 'preset' ? curBG.id : (!curBG && accent === 'warm' ? 'dusk' : null);
+            $$('.galItem').forEach(el => el.classList.toggle('cur', el.dataset.id === selectedPreset));
+            $('#resetBG').hidden = !curBG;
+        }
 
         /* свой фон */
         function readFile(f) {
@@ -2154,7 +2511,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             syncUI();
         }
         setInterval(() => { if (!T.running) return; T.left = Math.max(0, T.end - Date.now()); if (T.left <= 0) { complete(); return; } renderClock(); renderHeart(); }, 200);
-        document.addEventListener('keydown', e => { if (e.code !== 'Space') return; if (e.target.closest('input,textarea,[contenteditable="true"]')) return; e.preventDefault(); toggleRun(); });
+        document.addEventListener('keydown', e => { if (e.code !== 'Space') return; if (e.target.closest('button,a,input,textarea,[contenteditable="true"]')) return; e.preventDefault(); toggleRun(); });
 
         /* звук */
         let AC = null;
@@ -2258,7 +2615,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         /* ═══════════ перетаскивание панелей ═══════════ */
         const mainPanel = $('#mainPanel');
-        const panels = [mainPanel, todoPanel, ytPanel];
+        const musicPanel = $('#musicPanel');
+        const panels = [mainPanel, todoPanel, ytPanel, musicPanel];
 
         function bringFront(panel) {
             panels.splice(panels.indexOf(panel), 1);
@@ -2323,6 +2681,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         makeDraggable(mainPanel, mainPanel, 'pos-main');
         makeDraggable(todoPanel, $('#todoHead'), 'pos-todo');
         makeDraggable(ytPanel, $('#ytHead'), 'pos-yt');
+        makeDraggable(musicPanel, $('#musicHead'), 'pos-music');
 
         let resizeStartX, resizeStartWidth;
         trackPointer($('#ytResize'), event => {
@@ -2361,20 +2720,204 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         /* ═══════════ частицы ═══════════ */
         const fx = $('#fx'), fctx = fx.getContext('2d'); let W = 0, H = 0, PS = [];
+        const particleButton = $('#btnParticles');
+        let particlesEnabled = store.get('particles', !REDUCED);
+        let particleFrame = 0;
+        function syncParticles() {
+            particleButton.setAttribute('aria-pressed', particlesEnabled);
+            particleButton.classList.toggle('on', particlesEnabled);
+            particleButton.setAttribute('aria-label', t('particles'));
+            particleButton.title = t('particles');
+        }
+        particleButton.addEventListener('click', () => {
+            particlesEnabled = !particlesEnabled;
+            store.set('particles', particlesEnabled);
+            syncParticles();
+            initFX();
+        });
         function sizeFX() { const dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; fx.width = W * dpr; fx.height = H * dpr; fx.style.width = W + 'px'; fx.style.height = H + 'px'; fctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
         function initFX() {
-            sizeFX(); if (REDUCED) return;
+            cancelAnimationFrame(particleFrame);
+            sizeFX();
+            if (!particlesEnabled) return;
             const N = Math.min(44, Math.floor(innerWidth / 28));
             PS = Array.from({ length: N }, () => ({ x: Math.random() * W, y: Math.random() * H, r: .6 + Math.random() * 1.8, vy: -(.06 + Math.random() * .24), ph: Math.random() * Math.PI * 2, sw: .3 + Math.random() * .7, warm: Math.random() > .22 }));
             (function loop() {
                 fctx.clearRect(0, 0, W, H); fctx.globalCompositeOperation = 'lighter'; const now = performance.now() / 1000;
-                for (const p of PS) { p.y += p.vy; p.x += Math.sin(now * p.sw + p.ph) * .18; if (p.y < -12) { p.y = H + 10; p.x = Math.random() * W; } const a = .18 + .3 * (.5 + .5 * Math.sin(now * 1.4 + p.ph * 3)); fctx.beginPath(); fctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); fctx.fillStyle = p.warm ? `rgba(255,190,130,${a})` : `rgba(255,140,150,${a * .8})`; fctx.fill(); }
-                requestAnimationFrame(loop);
+                for (const p of PS) { p.y += p.vy; p.x += Math.sin(now * p.sw + p.ph) * .18; if (p.y < -12) { p.y = H + 10; p.x = Math.random() * W; } const a = .18 + .3 * (.5 + .5 * Math.sin(now * 1.4 + p.ph * 3)); fctx.beginPath(); fctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); fctx.fillStyle = p.warm ? `rgba(${particleAccent},${a})` : `rgba(${particleGlow},${a * .8})`; fctx.fill(); }
+                particleFrame = requestAnimationFrame(loop);
             })();
         }
 
+        /* Плейлист */
+        const audio = $('#musicAudio');
+        const musicList = $('#musicList');
+        const musicButton = $('#btnMusic');
+        const musicPlay = $('#musicPlay');
+        const musicSeek = $('#musicSeek');
+        let tracks = [];
+        let activeTrack = null;
+        let trackURL = '';
+        let musicMessage = '';
+        audio.volume = Math.max(0, Math.min(1, Number(store.get('musicVolume', .6)) || 0));
+        $('#musicVolume').value = audio.volume;
+
+        const musicDB = new Promise((resolve, reject) => {
+            const request = indexedDB.open('ih1-music', 1);
+            request.onupgradeneeded = () => request.result.createObjectStore('tracks', {keyPath: 'id'});
+            request.onsuccess = () => resolve(request?.result);
+            request.onerror = () => reject(request.error);
+        });
+        async function musicStorage(mode, operation) {
+            const db = await musicDB;
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction('tracks', mode);
+                const request = operation(tx.objectStore('tracks'));
+                tx.oncomplete = () => resolve(request?.result);
+                tx.onabort = tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        function musicTime(seconds) {
+            const whole = Math.floor(Number.isFinite(seconds) ? seconds : 0);
+            return Math.floor(whole / 60) + ':' + String(whole % 60).padStart(2, '0');
+        }
+
+        function updateMusicControls() {
+            const ready = activeTrack && Number.isFinite(audio.duration) && audio.duration > 0;
+            musicSeek.disabled = !ready;
+            musicSeek.max = ready ? audio.duration : 0;
+            musicSeek.value = ready ? audio.currentTime : 0;
+            $('#musicTime').textContent = musicTime(audio.currentTime);
+            $('#musicDuration').textContent = musicTime(ready ? audio.duration : 0);
+            musicPlay.disabled = $('#musicPrev').disabled = $('#musicNext').disabled = !tracks.length;
+            musicPlay.textContent = audio.paused ? '▶' : '⏸';
+            musicPlay.setAttribute('aria-label', t(audio.paused ? 'musicPlay' : 'musicPause'));
+            $('#musicStatus').textContent = musicMessage ? t(musicMessage) : '';
+        }
+
+        function renderMusic() {
+            for (const id of ['musicClose', 'musicSeek', 'musicPrev', 'musicNext']) {
+                $('#' + id).setAttribute('aria-label', t(id));
+            }
+            musicButton.setAttribute('aria-label', t('musicTitle'));
+            musicButton.title = t('musicTitle');
+            $('#musicName').textContent = activeTrack?.name || (tracks.length ? '—' : t('musicEmpty'));
+            musicList.replaceChildren();
+            for (const track of tracks) {
+                const row = document.createElement('div');
+                row.className = 'musicRow';
+                const play = document.createElement('button');
+                play.className = 'optBtn';
+                play.textContent = track.name;
+                play.setAttribute('aria-current', track === activeTrack);
+                play.addEventListener('click', () => playTrack(track));
+                row.append(play);
+                if (track.file) {
+                    const remove = document.createElement('button');
+                    remove.className = 'ib xs';
+                    remove.textContent = '×';
+                    remove.setAttribute('aria-label', t('musicRemove') + ': ' + track.name);
+                    remove.addEventListener('click', () => removeTrack(track));
+                    row.append(remove);
+                }
+                musicList.append(row);
+            }
+            updateMusicControls();
+        }
+
+        function clearTrack() {
+            audio.pause();
+            audio.removeAttribute('src');
+            audio.load();
+            if (trackURL) URL.revokeObjectURL(trackURL);
+            trackURL = '';
+            activeTrack = null;
+        }
+
+        function playTrack(track) {
+            if (!track) return;
+            if (activeTrack !== track) {
+                clearTrack();
+                activeTrack = track;
+                trackURL = track.file ? URL.createObjectURL(track.file) : '';
+                audio.src = trackURL || track.src;
+                store.set('musicTrack', track.id);
+            }
+            musicMessage = '';
+            audio.play().catch(error => {
+                if (activeTrack !== track || error.name === 'AbortError') return;
+                musicMessage = 'musicError';
+                updateMusicControls();
+            });
+            renderMusic();
+        }
+
+        function stepMusic(direction) {
+            if (!tracks.length) return;
+            const index = tracks.indexOf(activeTrack);
+            playTrack(tracks[index < 0 ? 0 : (index + direction + tracks.length) % tracks.length]);
+        }
+
+        async function importTracks(files) {
+            const added = [...files].filter(file => file.type.startsWith('audio/') || /\.(mp3|wav|ogg|m4a|flac|aac)$/i.test(file.name))
+                .map(file => ({ id: crypto.randomUUID(), name: file.name.replace(/\.[^.]+$/, ''), file }));
+            if (!added.length) { musicMessage = 'musicError'; updateMusicControls(); return; }
+            tracks.push(...added);
+            renderMusic();
+            try { await musicStorage('readwrite', list => added.forEach(track => list.put(track))); }
+            catch { musicMessage = 'musicTemporary'; updateMusicControls(); }
+        }
+
+        async function removeTrack(track) {
+            try { await musicStorage('readwrite', list => list.delete(track.id)); }
+            catch { if (musicMessage !== 'musicTemporary') { musicMessage = 'musicError'; updateMusicControls(); return; } }
+            if (activeTrack === track) clearTrack();
+            tracks = tracks.filter(item => item !== track);
+            renderMusic();
+        }
+
+        function showMusic(open) {
+            musicPanel.classList.toggle('open', open);
+            musicButton.classList.toggle('on', open);
+            musicButton.setAttribute('aria-expanded', open);
+            if (!open) return;
+            place(musicPanel, 'pos-music', innerWidth - musicPanel.offsetWidth - 26, Math.max(20, innerHeight * .12));
+            bringFront(musicPanel);
+        }
+        musicButton.addEventListener('click', () => showMusic(!musicPanel.classList.contains('open')));
+        $('#musicClose').addEventListener('click', () => showMusic(false));
+        $('#musicPrev').addEventListener('click', () => stepMusic(-1));
+        $('#musicNext').addEventListener('click', () => stepMusic(1));
+        musicPlay.addEventListener('click', () => {
+            if (!audio.paused) audio.pause();
+            else playTrack(activeTrack || tracks.find(track => track.id === store.get('musicTrack', null)) || tracks[0]);
+        });
+        musicSeek.addEventListener('input', () => { if (!musicSeek.disabled) audio.currentTime = Number(musicSeek.value); });
+        $('#musicVolume').addEventListener('input', event => {
+            audio.volume = Number(event.target.value);
+            store.set('musicVolume', audio.volume);
+        });
+        for (const event of ['timeupdate', 'loadedmetadata', 'play', 'pause', 'emptied']) audio.addEventListener(event, updateMusicControls);
+        audio.addEventListener('ended', () => stepMusic(1));
+        const musicFiles = $('#musicFiles');
+        $('#musicAdd').addEventListener('click', () => musicFiles.click());
+        musicFiles.addEventListener('change', () => { importTracks([...musicFiles.files]); musicFiles.value = ''; });
+        musicPanel.addEventListener('dragover', event => { event.preventDefault(); musicPanel.classList.add('hot'); });
+        musicPanel.addEventListener('dragleave', event => { if (!musicPanel.contains(event.relatedTarget)) musicPanel.classList.remove('hot'); });
+        musicPanel.addEventListener('drop', event => { event.preventDefault(); musicPanel.classList.remove('hot'); importTracks(event.dataTransfer.files); });
+
+        const localMusic = ['http:', 'https:'].includes(location.protocol)
+            ? fetch('mp3/library.json').then(response => response.ok ? response.json() : []).catch(() => [])
+            : Promise.resolve([]);
+        Promise.all([musicStorage('readonly', list => list.getAll()).catch(() => []), localMusic]).then(([saved, local]) => {
+            tracks = [...local, ...saved.filter(track => !tracks.some(item => item.id === track.id)), ...tracks];
+            renderMusic();
+        });
+
+
         /* ═══════════ старт ═══════════ */
-        applyBG(resolveBG(curBG)); renderPresetsLabels(); renderCircles(); renderTasks(); applyI18n(); placeAll(); initFX();
+        applyAccent(store.get('accent', store.get('theme', 'warm'))); renderBackground(); renderPresetsLabels(); renderCircles(); renderTasks(); applyI18n(); placeAll(); initFX();
         const splash = $('#splash'); setTimeout(() => splash.classList.add('gone'), 1500); splash.addEventListener('click', () => splash.classList.add('gone'));
     </script>
 </body>
