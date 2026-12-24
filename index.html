@@ -784,6 +784,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             transform: scale(1.02)
         }
 
+        #popEffects {
+            color: var(--text);
+            font-size: 13px;
+        }
+        #effectType {
+            font: inherit;
+            color: var(--text);
+            background: var(--bg);
+            border: 1px solid var(--line2);
+            border-radius: 9px;
+            padding: 6px;
+        }
+        #effectIntensity { width: 100%; accent-color: var(--amber); }
+
         #musicPanel {
             width: min(330px, calc(100vw - 20px));
             padding: 14px;
@@ -1951,7 +1965,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <button class="ib railIco" id="btnMusic" type="button" aria-controls="musicPanel" aria-expanded="false">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/></svg>
         </button>
-        <button class="ib railIco" id="btnParticles" type="button" aria-pressed="false">
+        <button class="ib railIco" id="btnParticles" type="button" aria-expanded="false" aria-controls="popEffects">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 16v5m-2.5-2.5h5"/></svg>
         </button>
         <button class="ib railIco langBtn" id="btnLang" title="переключить язык" data-i18n-title="langTitle">ru</button>
@@ -2190,6 +2204,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <input id="musicFiles" type="file" accept="audio/*,.mp3,.ogg,.m4a,.wav" multiple hidden>
         <audio id="musicAudio" preload="none"></audio>
     </aside>
+    <section id="popEffects" class="pop panel" aria-labelledby="effectsHeading">
+        <h4 id="effectsHeading" data-i18n="effects">Эффекты</h4>
+        <select id="effectType" aria-labelledby="effectsHeading">
+            <option value="off" data-i18n="effectOff">Выключены</option>
+            <option value="particles" data-i18n="particles">Частицы</option>
+            <option value="dense" data-i18n="effectDense">Больше частиц</option>
+            <option value="rain" data-i18n="effectRain">Дождь</option>
+            <option value="snow" data-i18n="effectSnow">Снег</option>
+        </select>
+        <label for="effectIntensity" data-i18n="effectIntensity">Интенсивность</label>
+        <input id="effectIntensity" type="range" min="10" max="100" step="5" value="50">
+    </section>
     <div id="toast"></div>
     <input type="file" id="filePC" accept="image/*" hidden>
     <input type="file" id="fileGalIn" accept="image/*" hidden>
@@ -2209,6 +2235,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         let lang = store.get('lang', 'ru');
         const I18N = {
             ru: {
+                effects: "Эффекты", effectOff: "Выключены", effectDense: "Больше частиц", effectRain: "Дождь", effectSnow: "Снег", effectIntensity: "Интенсивность",
                 particles: "Частицы", musicTitle: "Плейлист", musicClose: "Закрыть", musicSeek: "Перемотка", musicPrev: "Предыдущий трек", musicNext: "Следующий трек", musicPlay: "Играть", musicPause: "Пауза", musicVolume: "Громкость", musicAdd: "Добавить аудиофайлы", musicEmpty: "Выбери или перетащи аудиофайлы", musicRemove: "Удалить из списка", musicError: "Файл не удалось воспроизвести", musicTemporary: "Файл доступен до закрытия страницы: браузер не смог его сохранить",
                 splashTag: 'уютный таймер', railBg: 'фон', railMenu: 'меню',
                 fileTitle: 'свой фон', optPC: 'выбрать из файла на компьютере', optGal: 'выбрать из галереи',
@@ -2244,6 +2271,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 toastYtLoaded: 'видео загружено', toastYtFail: 'не похоже на ссылку YouTube'
             },
             en: {
+                effects: "Effects", effectOff: "Off", effectDense: "More particles", effectRain: "Rain", effectSnow: "Snow", effectIntensity: "Intensity",
                 particles: "Particles", musicTitle: "Playlist", musicClose: "Close", musicSeek: "Seek", musicPrev: "Previous track", musicNext: "Next track", musicPlay: "Play", musicPause: "Pause", musicVolume: "Volume", musicAdd: "Add audio files", musicEmpty: "Choose or drop audio files", musicRemove: "Remove from playlist", musicError: "Could not play this file", musicTemporary: "This file is available until the page closes: the browser could not save it",
                 splashTag: 'cozy timer', railBg: 'bg', railMenu: 'menu',
                 fileTitle: 'custom bg', optPC: 'choose from your computer', optGal: 'choose from gallery',
@@ -2376,7 +2404,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         /* боковое меню и панели настроек */
         const rail = $('#rail'), railTab = $('#railTab');
         const accentButton = $('#btnAccents'), accentPanel = $('#popAccents');
-        const popovers = [$('#popFile'), $('#popGal'), accentPanel];
+        const effectsPanel = $('#popEffects');
+        const popovers = [$('#popFile'), $('#popGal'), accentPanel, effectsPanel];
 
         function setRail(open) {
             rail.classList.toggle('open', open);
@@ -2389,6 +2418,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         function closePops() {
             popovers.forEach(popover => popover.classList.remove('open'));
             accentPanel.inert = true;
+            $('#btnParticles').setAttribute('aria-expanded', 'false');
             accentButton.setAttribute('aria-expanded', 'false');
         }
 
@@ -2716,37 +2746,97 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         addEventListener('resize', () => {
             panels.forEach(panel => positionPanel(panel, panel.offsetLeft, panel.offsetTop));
             sizeFX();
+            initFX();
         });
 
-        /* ═══════════ частицы ═══════════ */
-        const fx = $('#fx'), fctx = fx.getContext('2d'); let W = 0, H = 0, PS = [];
-        const particleButton = $('#btnParticles');
-        let particlesEnabled = store.get('particles', !REDUCED);
-        let particleFrame = 0;
+        /* Эффекты */
+        const fx = $('#fx'), fctx = fx.getContext('2d');
+        const effectsButton = $('#btnParticles');
+        const effectType = $('#effectType'), intensityInput = $('#effectIntensity');
+        const defaultEffect = store.get('particles', !REDUCED) ? 'particles' : 'off';
+        const savedEffect = store.get('effectType', defaultEffect);
+        const profiles = {
+            particles: { count: 40, speed: -.19 },
+            dense: { count: 64, speed: -.22 },
+            rain: { count: 88, speed: 6.1 },
+            snow: { count: 62, speed: .72 }
+        };
+        effectType.value = savedEffect === 'off' || Object.hasOwn(profiles, savedEffect) ? savedEffect : defaultEffect;
+        intensityInput.value = store.get('effectIntensity', 50);
+        let effectFrame = 0, W = 0, H = 0;
+
         function syncParticles() {
-            particleButton.setAttribute('aria-pressed', particlesEnabled);
-            particleButton.classList.toggle('on', particlesEnabled);
-            particleButton.setAttribute('aria-label', t('particles'));
-            particleButton.title = t('particles');
+            effectsButton.setAttribute('aria-label', t('effects'));
+            effectsButton.title = t('effects');
+            effectsButton.classList.toggle('on', effectType.value !== 'off');
+            intensityInput.disabled = effectType.value === 'off';
         }
-        particleButton.addEventListener('click', () => {
-            particlesEnabled = !particlesEnabled;
-            store.set('particles', particlesEnabled);
+
+        effectsButton.addEventListener('click', () => {
+            openPop(effectsPanel);
+            effectsButton.setAttribute('aria-expanded', effectsPanel.classList.contains('open'));
+        });
+        effectType.addEventListener('change', () => {
+            store.set('effectType', effectType.value);
             syncParticles();
             initFX();
         });
-        function sizeFX() { const dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; fx.width = W * dpr; fx.height = H * dpr; fx.style.width = W + 'px'; fx.style.height = H + 'px'; fctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+        intensityInput.addEventListener('input', initFX);
+        intensityInput.addEventListener('change', () => store.set('effectIntensity', Number(intensityInput.value)));
+        document.addEventListener('visibilitychange', initFX);
+
+        function sizeFX() {
+            const dpr = Math.min(1.5, devicePixelRatio || 1);
+            W = innerWidth; H = innerHeight;
+            fx.width = W * dpr; fx.height = H * dpr;
+            fx.style.width = W + 'px'; fx.style.height = H + 'px';
+            fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
         function initFX() {
-            cancelAnimationFrame(particleFrame);
-            sizeFX();
-            if (!particlesEnabled) return;
-            const N = Math.min(44, Math.floor(innerWidth / 28));
-            PS = Array.from({ length: N }, () => ({ x: Math.random() * W, y: Math.random() * H, r: .6 + Math.random() * 1.8, vy: -(.06 + Math.random() * .24), ph: Math.random() * Math.PI * 2, sw: .3 + Math.random() * .7, warm: Math.random() > .22 }));
-            (function loop() {
-                fctx.clearRect(0, 0, W, H); fctx.globalCompositeOperation = 'lighter'; const now = performance.now() / 1000;
-                for (const p of PS) { p.y += p.vy; p.x += Math.sin(now * p.sw + p.ph) * .18; if (p.y < -12) { p.y = H + 10; p.x = Math.random() * W; } const a = .18 + .3 * (.5 + .5 * Math.sin(now * 1.4 + p.ph * 3)); fctx.beginPath(); fctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); fctx.fillStyle = p.warm ? `rgba(${particleAccent},${a})` : `rgba(${particleGlow},${a * .8})`; fctx.fill(); }
-                particleFrame = requestAnimationFrame(loop);
-            })();
+            cancelAnimationFrame(effectFrame);
+            fctx.clearRect(0, 0, W, H);
+            const kind = effectType.value;
+            const profile = profiles[kind];
+            if (!profile || document.hidden) return;
+            const level = Number(intensityInput.value) / 100;
+            const count = Math.max(2, Math.round(profile.count * Math.min(1, W / 850) * (.2 + level * 1.6)));
+            const drops = Array.from({ length: count }, () => ({
+                x: Math.random() * W, y: Math.random() * H, phase: Math.random() * 6.28,
+                size: .7 + Math.random() * 1.7, speed: profile.speed * (.6 + Math.random() * .8),
+                warm: Math.random() > .22
+            }));
+            let last = 0;
+            function frame(now) {
+                if (!last || now - last >= 25) {
+                    const step = last ? Math.min(3, (now - last) / 16.7) : 1;
+                    last = now;
+                    fctx.clearRect(0, 0, W, H);
+                    for (const drop of drops) {
+                        drop.y += drop.speed * step;
+                        drop.x += (kind === 'rain' ? -.75 : Math.sin(now / 1700 + drop.phase) * .32) * step;
+                        if (drop.y < -15 || drop.y > H + 15 || drop.x < -15) {
+                            drop.y = profile.speed < 0 ? H + 12 : -12;
+                            drop.x = Math.random() * W;
+                        }
+                        fctx.beginPath();
+                        if (kind === 'rain') {
+                            fctx.strokeStyle = `rgba(170, 197, 216, ${.15 + level * .26})`;
+                            fctx.moveTo(drop.x, drop.y);
+                            fctx.lineTo(drop.x - 2, drop.y + 5 + drop.size * 3);
+                            fctx.stroke();
+                        } else {
+                            const opacity = .16 + level * .25 + .12 * Math.sin(now / 1200 + drop.phase);
+                            const color = kind === 'snow' ? '226,235,243' : drop.warm ? particleAccent : particleGlow;
+                            fctx.fillStyle = `rgba(${color},${opacity})`;
+                            fctx.arc(drop.x, drop.y, drop.size, 0, Math.PI * 2);
+                            fctx.fill();
+                        }
+                    }
+                }
+                effectFrame = requestAnimationFrame(frame);
+            }
+            effectFrame = requestAnimationFrame(frame);
         }
 
         /* Плейлист */
@@ -2917,7 +3007,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 
         /* ═══════════ старт ═══════════ */
-        applyAccent(store.get('accent', store.get('theme', 'warm'))); renderBackground(); renderPresetsLabels(); renderCircles(); renderTasks(); applyI18n(); placeAll(); initFX();
+        applyAccent(store.get('accent', store.get('theme', 'warm'))); renderBackground(); renderPresetsLabels(); renderCircles(); renderTasks(); applyI18n(); placeAll(); sizeFX(); initFX();
         const splash = $('#splash'); setTimeout(() => splash.classList.add('gone'), 1500); splash.addEventListener('click', () => splash.classList.add('gone'));
     </script>
 </body>
